@@ -52,6 +52,18 @@ This command automatically installs each of the packages in editable mode.
 just install-all
 ```
 
+If `just install-all` fails while preparing editable metadata for
+`jupyter_chat_root`, check your `uv` version (`uv --version`) and update `uv`
+using the same installation method (for example, your package manager). Then
+retry `just install-all` from the devrepo root.
+
+The workspace includes the Python packages under `jupyter-chat/python/` and
+excludes the `jupyter-chat` root itself; the `jupyterlab_chat` package lives at
+`jupyter-chat/python/jupyterlab-chat/`. There is no need to edit the root
+`jupyter-chat/pyproject.toml` to install it as a package. See
+[issue #5](https://github.com/jupyter-ai-contrib/jupyter-ai-devrepo/issues/5)
+for the original error and troubleshooting discussion.
+
 ### 4. Start JupyterLab
 
 Start JupyterLab by running:
